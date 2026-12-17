@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Geethu</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#2a1740;--plum:#5a2a76;--rose:#d9498f;--pink:#ff9ac8;--paper:#fff8fb;--ink:#3a2358}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0,var(--plum),var(--night) 75%) fixed;font-family:Lora,Georgia,serif;color:var(--ink);overflow-x:hidden}
+[hidden]{display:none!important}
+.card{width:100%;max-width:420px;background:var(--paper);border-radius:22px;padding:30px 26px 22px;text-align:center;box-shadow:0 30px 60px -20px #0009;position:relative;z-index:2}
+h1,h2,.sign{font-family:Caveat,cursive;color:var(--rose)}
+h1{font-size:2.5rem;line-height:1.1}
+h2{font-size:2.1rem;line-height:1.15;margin-bottom:16px}
+.page{animation:in .7s ease}
+@keyframes in{from{opacity:0}}
+.page p{font-size:1.05rem;line-height:1.75;margin-bottom:14px;text-align:left}
+.icon{font-size:3.6rem;margin-bottom:10px}
+.sign{font-size:2rem;text-align:right}
+button{font:600 1rem Lora,serif;border:0;border-radius:99px;min-height:48px;padding:12px 26px;cursor:pointer;background:var(--rose);color:#fff}
+button.soft{background:#efe4f6;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.nav span{font-size:.85rem;opacity:.6}
+.env{display:block;margin:26px auto 14px;font-size:6rem;background:none;padding:0;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.heart{position:fixed;bottom:-30px;color:var(--pink);animation:up 4s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.heart{display:none}}
+.gift{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 14px}
+.gift button{font-size:1.6rem;width:64px;height:64px;padding:0;background:#efe4f6}
+.say{min-height:3.6em;text-align:center!important;font-style:italic}
+.hold{font-size:4rem;width:130px;height:130px;margin:8px auto 14px;display:block;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;background:conic-gradient(var(--pink) var(--p,0%),#efe4f6 0)}
+.music{position:fixed;top:12px;right:12px;z-index:3;background:#fff2;padding:8px 16px}
+</style>
+</head>
+<body>
+<button class="music" id="music">♪ Music</button>
+<main class="card">
+<div id="start">
+  <h1>Geethu, this is for you</h1>
+  <button class="env" id="open" aria-label="Open the letter">💌</button>
+  <div>Tap to open</div>
+</div>
+
+<div id="book" hidden>
+  <section class="page">
+    <div class="icon">🐰</div>
+    <h2>Before you read</h2>
+    <p>I am not very good at saying things. So I wrote them here.</p>
+    <p>Please read it slowly, till the last page.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>Yes, I am a silent guy</h2>
+    <p>Maybe I am not like other boys. I don’t talk a lot, and I don’t always show what I feel.</p>
+    <p>But silent does not mean empty. I have feelings. A lot of them.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>What my silence means</h2>
+    <p>When I am quiet, it does not mean I don’t care.</p>
+    <p>Sometimes I am thinking. Sometimes I don’t know the right words. Sometimes I am just happy that you are there.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>How I feel about you</h2>
+    <p>You are very special to me, Geethu.</p>
+    <p>I may not say it every day, but I feel it every day.</p>
+    <p>I love you. It is simple, and it is true.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>Open these, one by one</h2>
+    <div class="gift">
+      <button data-s="I like it when you talk and I just listen.">🌸</button>
+      <button data-s="Your smile can fix my whole day.">🌙</button>
+      <button data-s="With you, even silence feels nice.">⭐</button>
+      <button data-s="You are the person I want to tell things to.">🎀</button>
+    </div>
+    <p class="say" id="say">Tap a flower, a moon, anything.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>Almost 8 years</h2>
+    <p>Almost eight years of loving you, Geethu.</p>
+    <p>When you say I am not your type, it hurts me a lot. But I still can’t stop loving you.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>Opposite poles</h2>
+    <p>We are very different. In the beginning, that is why you loved me.</p>
+    <p>Now you say it is wrong. For me, it was always the right thing.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>When I am hurt</h2>
+    <p>Other guys show anger. I mostly stay silent.</p>
+    <p>Sometimes the hurt comes out as anger. That is for me to work on. Please try to understand the pain behind it.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>What I want</h2>
+    <p>I want to marry you. I love you without any condition.</p>
+    <p>But I don’t want you to stay only for my sake. I want you to stay because you are happy with me.</p>
+    <p>So tell me honestly what you feel. I will listen.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>I know it is not easy</h2>
+    <p>You may want to hear things from me. You may wait for me to show it.</p>
+    <p>That is a fair thing to want. I understand it.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>What I will try</h2>
+    <p>I will try to tell you when I miss you.</p>
+    <p>I will try to share what is on my mind.</p>
+    <p>I will try to show my love, not only keep it inside.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>Little by little</h2>
+    <p>I cannot change in one day. But I will change, step by step, for you.</p>
+    <p>If I become quiet again, please don’t think my love became less. Just ask me.</p>
+  </section>
+  <section class="page" hidden>
+    <h2>Hold my heart</h2>
+    <button class="hold" id="hold" aria-label="Press and hold">🤍</button>
+    <p class="say" id="secret">Press and don’t leave it.</p>
+  </section>
+  <section class="page" hidden>
+    <div class="icon">💗</div>
+    <h2>One last thing</h2>
+    <p>I am silent, but my heart is not. It talks about you a lot.</p>
+    <div class="sign">Dhanush</div>
+    <p style="text-align:center;margin-top:12px">Do you understand me now?</p>
+    <div class="nav" style="justify-content:center">
+      <button id="yes">Yes, I do</button>
+      <button class="soft" id="no">Not yet</button>
+    </div>
+  </section>
+  <div class="nav">
+    <button class="soft" id="back">Back</button>
+    <span id="count"></span>
+    <button id="next">Next</button>
+  </div>
+</div>
+
+<div id="end" hidden>
+  <div class="icon">🥰</div>
+  <h2>Thank you, Geethu</h2>
+  <p>Little by little, for you. Love you so much.</p>
+  <button class="soft" id="again">Read again</button>
+</div>
+<div id="player"></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},pages=document.querySelectorAll('.page'),n=0,no=$('no');
+function show(i){n=i;pages.forEach(function(p,k){p.hidden=k!==i});
+  $('count').textContent=(i+1)+' of '+pages.length;
+  $('back').style.visibility=i?'visible':'hidden';
+  $('next').style.visibility=i<pages.length-1?'visible':'hidden';
+  no.style.transform='';scrollTo(0,0)}
+function hearts(c){for(var i=0;i<c;i++){var h=document.createElement('span');h.className='heart';h.textContent='♥';
+  h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*22+'px';h.style.animationDelay=Math.random()+'s';
+  document.body.appendChild(h);setTimeout(h.remove.bind(h),5500)}}
+$('open').onclick=function(){$('start').hidden=true;$('book').hidden=false;show(0);hearts(20)};
+$('next').onclick=function(){show(n+1)};
+$('back').onclick=function(){show(n-1)};
+$('yes').onclick=function(){$('book').hidden=true;$('end').hidden=false;hearts(50)};
+$('again').onclick=function(){$('end').hidden=true;$('book').hidden=false;show(0)};
+
+document.querySelectorAll('.gift button').forEach(function(b){b.onclick=function(){$('say').textContent=b.dataset.s;b.textContent='💗';hearts(6)}});
+var hd=$('hold'),t,p=0;
+function stop(){clearInterval(t);if(p<100){p=0;hd.style.setProperty('--p','0%')}}
+function start(e){e.preventDefault();if(p>=100)return;clearInterval(t);t=setInterval(function(){p+=2;hd.style.setProperty('--p',p+'%');
+  if(p>=100){clearInterval(t);hd.textContent='❤️';$('secret').textContent='It was always yours, Geethu.';hearts(30)}},50)}
+hd.onpointerdown=start;hd.onpointerup=hd.onpointerleave=hd.onpointercancel=stop;
+hd.onkeydown=function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)};hd.onkeyup=hd.onblur=stop;
+hd.oncontextmenu=function(e){e.preventDefault()};
+function song(on){var box=$('player');
+  if(!on){box.innerHTML='';$('music').textContent='♪ Music';return}
+  if(box.firstChild)return;
+  box.innerHTML='<iframe style="display:block;width:100%;height:200px;border:0;border-radius:14px;margin-top:16px" src="https://www.youtube.com/embed/MynfiF7YtmM?autoplay=1&loop=1&playlist=MynfiF7YtmM&playsinline=1" title="Our song" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://youtu.be/MynfiF7YtmM" target="_blank" rel="noopener" style="display:block;margin-top:10px;font-size:.9rem;color:#d9498f">Open in YouTube</a>';
+  $('music').textContent='♪ Stop'}
+$('music').onclick=function(){song(!$('player').firstChild)};
+$('open').addEventListener('click',function(){song(true)});
+var tries=0,msgs=['Are you sure?','Think again 🥺','Read my heart once','Please da 💗','Okay, just say yes'];
+no.onclick=no.onpointerenter=function(){no.textContent=msgs[Math.min(tries++,msgs.length-1)];
+  $('yes').style.transform='scale('+Math.min(1+tries*.07,1.35)+')';
+  no.style.transform='translate('+(Math.random()*80-40)+'px,'+(Math.random()*60+10)+'px)'};
+</script>
+</body>
+</html>
