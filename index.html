@@ -120,12 +120,6 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     <button class="hold" id="hold" aria-label="Press and hold">🤍</button>
     <p class="say" id="secret">Press and don’t leave it.</p>
   </section>
-  <section class="page" hidden id="songpage">
-    <h2>A song for you</h2>
-    <p>Press play, Geethu. This one says what I can’t.</p>
-    <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px" src="https://www.youtube.com/embed/MynfiF7YtmM?playsinline=1" title="A song for you" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <p style="text-align:center;font-size:.9rem;margin-top:8px"><a href="https://youtu.be/MynfiF7YtmM" target="_blank" rel="noopener">Open in YouTube</a></p>
-  </section>
   <section class="page" hidden>
     <div class="icon">💗</div>
     <h2>One last thing</h2>
@@ -150,6 +144,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   <p>Little by little, for you. Love you so much.</p>
   <button class="soft" id="again">Read again</button>
 </div>
+<div id="player"></div>
 </main>
 <script>
 var $=function(i){return document.getElementById(i)},pages=document.querySelectorAll('.page'),n=0,no=$('no');
@@ -157,7 +152,7 @@ function show(i){n=i;pages.forEach(function(p,k){p.hidden=k!==i});
   $('count').textContent=(i+1)+' of '+pages.length;
   $('back').style.visibility=i?'visible':'hidden';
   $('next').style.visibility=i<pages.length-1?'visible':'hidden';
-  no.style.transform='';if(pages[i].id==='songpage'&&mt)$('music').click();scrollTo(0,0)}
+  no.style.transform='';scrollTo(0,0)}
 function hearts(c){for(var i=0;i<c;i++){var h=document.createElement('span');h.className='heart';h.textContent='♥';
   h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*22+'px';h.style.animationDelay=Math.random()+'s';
   document.body.appendChild(h);setTimeout(h.remove.bind(h),5500)}}
@@ -175,12 +170,13 @@ function start(e){e.preventDefault();if(p>=100)return;clearInterval(t);t=setInte
 hd.onpointerdown=start;hd.onpointerup=hd.onpointerleave=hd.onpointercancel=stop;
 hd.onkeydown=function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)};hd.onkeyup=hd.onblur=stop;
 hd.oncontextmenu=function(e){e.preventDefault()};
-var ac,mt,k=0,notes=[523,659,784,659,587,698,880,698,523,659,784,1047,988,784,659,587];
-$('music').onclick=function(){
-  if(mt){clearInterval(mt);mt=0;this.textContent='♪ Music';return}
-  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();this.textContent='♪ Stop';
-  mt=setInterval(function(){var o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.frequency.value=notes[k++%notes.length];
-    g.gain.setValueAtTime(.08,n);g.gain.exponentialRampToValueAtTime(.001,n+1.2);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+1.2)},450)};
+function song(on){var box=$('player');
+  if(!on){box.innerHTML='';$('music').textContent='♪ Music';return}
+  if(box.firstChild)return;
+  box.innerHTML='<iframe style="display:block;width:100%;height:200px;border:0;border-radius:14px;margin-top:16px" src="https://www.youtube.com/embed/MynfiF7YtmM?autoplay=1&loop=1&playlist=MynfiF7YtmM&playsinline=1" title="Our song" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  $('music').textContent='♪ Stop'}
+$('music').onclick=function(){song(!$('player').firstChild)};
+$('open').addEventListener('click',function(){song(true)});
 var tries=0,msgs=['Are you sure?','Think again 🥺','Read my heart once','Please da 💗','Okay, just say yes'];
 no.onclick=no.onpointerenter=function(){no.textContent=msgs[Math.min(tries++,msgs.length-1)];
   $('yes').style.transform='scale('+Math.min(1+tries*.07,1.35)+')';
