@@ -120,6 +120,12 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     <button class="hold" id="hold" aria-label="Press and hold">🤍</button>
     <p class="say" id="secret">Press and don’t leave it.</p>
   </section>
+  <section class="page" hidden id="songpage">
+    <h2>A song for you</h2>
+    <p>Press play, Geethu. This one says what I can’t.</p>
+    <iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px" src="https://www.youtube.com/embed/MynfiF7YtmM?playsinline=1" title="A song for you" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p style="text-align:center;font-size:.9rem;margin-top:8px"><a href="https://youtu.be/MynfiF7YtmM" target="_blank" rel="noopener">Open in YouTube</a></p>
+  </section>
   <section class="page" hidden>
     <div class="icon">💗</div>
     <h2>One last thing</h2>
@@ -151,7 +157,7 @@ function show(i){n=i;pages.forEach(function(p,k){p.hidden=k!==i});
   $('count').textContent=(i+1)+' of '+pages.length;
   $('back').style.visibility=i?'visible':'hidden';
   $('next').style.visibility=i<pages.length-1?'visible':'hidden';
-  no.style.transform='';scrollTo(0,0)}
+  no.style.transform='';if(pages[i].id==='songpage'&&mt)$('music').click();scrollTo(0,0)}
 function hearts(c){for(var i=0;i<c;i++){var h=document.createElement('span');h.className='heart';h.textContent='♥';
   h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*22+'px';h.style.animationDelay=Math.random()+'s';
   document.body.appendChild(h);setTimeout(h.remove.bind(h),5500)}}
